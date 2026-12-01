@@ -8,8 +8,11 @@ import zhCn from 'element-plus/es/locale/lang/zh-cn' // 引入中文语言
 import App from './App.vue'
 import router from './router'
 
+import http from '@/utils/request'
+
 const app = createApp(App)
 
+app.config.globalProperties.axios = http
 app.use(ElementPlus, { locale: zhCn })
 app.use(createPinia())
 app.use(router)
