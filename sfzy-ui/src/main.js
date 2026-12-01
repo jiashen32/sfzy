@@ -10,6 +10,8 @@ import router from './router'
 
 import http from '@/utils/request'
 
+import '@/assets/global.css';
+
 const app = createApp(App)
 
 app.config.globalProperties.axios = http

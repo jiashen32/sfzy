@@ -13,6 +13,10 @@ console.log(resp);
 
 <template>
 
+
+
+<router-view></router-view>
+
 </template>
 
 <style scoped>
