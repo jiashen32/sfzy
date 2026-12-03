@@ -23,7 +23,7 @@
       <el-input v-model="loginFormData.userpwd" type="password" show-password placeholder="请输入密码"/>
     </el-form-item>
     <el-form-item class="button-grop">
-      <el-button class="loginBtn" type="primary" @click="submitForm(loginFormRef)">
+      <el-button class="loginBtn" type="primary" @click="login(loginFormRef)">
         登陆
       </el-button>
       <el-button class="cancelBtn" @click="resetForm(loginFormRef)">取消</el-button>
@@ -33,13 +33,15 @@
 </template>
 
 <script setup>
+import { ElMessage } from 'element-plus';
 import { getCurrentInstance, reactive, ref } from 'vue'
 import {useRouter} from 'vue-router'
+import http from '@/utils/request'
 
 let router = useRouter();
 const loginFormRef = ref()
 const loginFormData = reactive({
-  username: 'Hello',
+  username: '',
   userpwd: '',
 
 })
@@ -65,16 +67,30 @@ const rules = reactive({
 
 let axios = getCurrentInstance().appContext.config.globalProperties.axios;
 
-const submitForm = async (formEl) => {
+const login = async (formEl) => {
   if (!formEl) return
-  await formEl.validate((valid, fields) => {
+  await formEl.validate(async(valid, fields) => {
     if (valid) {
-      if(loginFormData.username==='admin'&&loginFormData.userpwd==='123456'){
-        sessionStorage.setItem('userInfo',JSON.stringify({name:'admin'}))
+      let res = await http.get('/login',{
+        params:{
+          username:loginFormData.username,
+          userpwd:loginFormData.userpwd,
+          source:1
+        }
+      }).catch(()=>null)
+
+      if (!res) {
+        ElMessage.error('网络异常，请稍后重试')
+        return
+      }
+
+      if(res.code===200){
+        let name = res.data?.name || loginFormData.username
+        sessionStorage.setItem('userInfo',JSON.stringify({name}))
         router.replace('/main')
       }
     } else {
-      console.log('error submit!', fields)
+      ElMessage.error(res.msg||'用户名或者密码错误')
     }
   })
 }

@@ -1,6 +1,6 @@
 import axios from 'axios'
     const http = axios.create({
-    baseURL: 'http://172.16.10.211:8080/',
+    baseURL: 'http://39.105.189.160:8080/',
     timeout: 60000,
     headers: {
     'Content-Type': 'application/json; charset=utf-8'

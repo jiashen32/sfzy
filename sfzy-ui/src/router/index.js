@@ -15,7 +15,34 @@ routes: [
         {
         path:'/main',
         name:'main',
-        component:()=>import('../views/main.vue'),
+        component:()=>import('../views/Main.vue'),
+        children:[
+          {
+            path:'articleInfo',
+            name: 'articleInfo',
+            component: () => import('../views/content/ArticleInfo.vue')
+          },
+          {
+            path:'index',
+            name:'index',
+            component:()=>import('../views/Index.vue')
+          },
+          {
+            path:'user',
+            name:'user',
+            component:()=>import('../views/system/User.vue')
+          },
+          {
+            path:'role',
+            name:'role',
+            component:()=>import('../views/system/Role.vue')
+          },
+          {
+            path:'menu',
+            name:'menu',
+            component:()=>import('../views/system/Menu.vue')
+          }
+        ]
     }
 
 ],
